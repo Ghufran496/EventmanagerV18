@@ -1,0 +1,64 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer class="sidenav" fixedInViewport
+               [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+               [mode]="(isHandset$ | async) ? 'over' : 'side'"
+               [opened]="(isHandset$ | async) === false">
+    <mat-toolbar  color="secondary">
+      <a mat-list-item routerLink="/" style="text-decoration: none">Admin Panel</a>
+    </mat-toolbar>
+    <mat-nav-list  class="nav-list">
+      <h3 mat-subheader>Event Details</h3>
+      <a mat-list-item routerLink="/nav/{{eventIndex}}/event-detail/{{eventIndex}}">Basic</a>
+      <mat-divider></mat-divider>
+      <h3 mat-subheader>Tickets</h3>
+      <a mat-list-item routerLink="/nav/{{eventIndex}}/tickets/{{eventIndex}}">Tickets</a>
+      <a mat-list-item routerLink="/nav/{{eventIndex}}/complimentaries/{{eventIndex}}">Comps</a>
+      <mat-divider></mat-divider>
+      <h3 mat-subheader>Event Managers</h3>
+      <a mat-list-item routerLink="/nav/{{eventIndex}}/staff/{{eventIndex}}">Staff</a>
+      <mat-divider></mat-divider>
+      <h3 mat-subheader>Analytics</h3>
+      <a mat-list-item routerLink="/nav/{{eventIndex}}/metrics/{{eventIndex}}">Metrics</a>
+      <a mat-list-item routerLink="/nav/{{eventIndex}}/attendees/{{eventIndex}}">Attendees</a>
+      <a mat-list-item routerLink="/nav/{{eventIndex}}/ticket-report/{{eventIndex}}">Report</a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar class="mat-elevation-z8" color="primary">
+      <button
+        type="button"
+        aria-label="Toggle sidenav"
+        mat-icon-button
+        (click)="drawer.toggle()"
+        *ngIf="isHandset$ | async">
+        <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+      </button>
+      <span>
+<!--        <button class="drop-icon" mat-icon-button>-->
+        <!--          <mat-icon>arrow_back</mat-icon>-->
+        <!--          Events-->
+        <!--        </button>-->
+        <!--        <mat-icon>arrow_back</mat-icon>-->
+        <a class="back" routerLink="/"><mat-icon>arrow_back</mat-icon></a>
+      </span>
+      <span class="toolbar-space"></span>
+      <div [matMenuTriggerFor]="beforeMenu" mat-card-avatar>
+        <button class="ava" class="prof-img mat-elevation-z0" mat-mini-fab>
+          <mat-icon>
+            person
+          </mat-icon>
+        </button>
+      </div>
+      <mat-menu #beforeMenu="matMenu" xPosition="before">
+        <button mat-menu-item (click)="logout()">Signout</button>
+      </mat-menu>
+    </mat-toolbar>
+    <mat-progress-bar *ngIf="progressBar" mode="indeterminate"></mat-progress-bar>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+<mat-menu #menu="matMenu">
+  <!--  <button mat-menu-item *ngFor="let hangout of hangouts; index as i" (click)="changeHang(hangout, i)">-->
+  <!--    <span>{{hangout.name}}</span>-->
+  <!--  </button>-->
+</mat-menu>

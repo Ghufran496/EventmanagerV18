@@ -1,0 +1,205 @@
+<div *ngIf="!isEdit && !imgCrop">
+
+  <mat-card class="body-content">
+    <mat-grid-list [gutterSize]="'0px'" [cols]="cols" rowHeight="250px">
+      <mat-grid-tile
+        [colspan]="1"
+        [rowspan]="2"
+        class="cover-img"
+        style="background: black">
+        <img [src]='coverImage' mat-card-image alt="Event Promo Image">
+        <div class="cov-thumb">
+          <button mat-fab color="primary" aria-label="Upload new photo" (click)="imgCrop = true;">
+            <mat-icon>add_a_photo</mat-icon>
+          </button>
+        </div>
+      </mat-grid-tile>
+
+      <mat-grid-tile
+        [colspan]="1"
+        [rowspan]="2">
+        <mat-card class="info-card" *ngIf="!isDesc">
+          <mat-card-content>
+            <table  *ngIf="eventData">
+              <tr>
+                <td><mat-label><b>{{eventData?.title}}</b></mat-label></td>
+              </tr>
+              <tr>
+                <td>
+                  <mat-label>
+                    <div class="text">
+                      <p>{{eventData?.description}}</p>
+                    </div>
+                    <a color="primary" class="more-btn" (click)="isDesc = !isDesc">
+                      More..
+                    </a>
+                  </mat-label>
+                </td>
+              </tr>
+              <tr>
+                <td><mat-label>Start: <b>{{eventData?.start_date_time | date:'d MMM, y'}} @ {{eventData?.start_date_time | date:'h:mm a'}}</b></mat-label></td>
+              </tr>
+              <tr>
+                <td><mat-label>End: <b>{{eventData?.end_date_time | date:'d MMM, y'}} @ {{eventData?.end_date_time | date:'h:mm a'}}</b></mat-label></td>
+              </tr>
+              <tr>
+                <!--              <td><mat-label>Venue:</mat-label></td>-->
+                <td><mat-label><b>{{eventData?.venue}}, {{eventData?.city?.name}}</b></mat-label></td>
+              </tr>
+            </table>
+
+          </mat-card-content>
+          <mat-card-actions align="end"  *ngIf="eventData">
+            <button mat-flat-button color="accent" (click)="isEdit = true">
+              Edit
+            </button>
+          </mat-card-actions>
+        </mat-card>
+        <mat-card class="info-card" *ngIf="isDesc">
+          <mat-card-content>
+            <div class="desc">
+              <p>{{eventData?.description}}</p>
+            </div>
+          </mat-card-content>
+          <mat-card-actions align="end">
+            <button mat-flat-button color="accent" (click)="isDesc = false">
+              Done
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </mat-grid-tile>
+    </mat-grid-list>
+  </mat-card>
+
+  <mat-card class="service-content" >
+    <div *ngIf="!paySet">
+      <mat-card-title>
+        Payment Setup
+      </mat-card-title>
+      <mat-card-content>
+        <p>Choose payment options for event</p>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <button mat-flat-button color="primary" (click)="paySetup()">
+          Set Up
+        </button>
+      </mat-card-actions>
+    </div>
+    <div *ngIf="paySet">
+      <mat-card-title>
+        Payment Setup
+      </mat-card-title>
+      <mat-card-content>
+        <section>
+          <p><mat-checkbox [checked]="isMomo" (click)="updatePay('mobileMoney', !isMomo)">Mobile Money</mat-checkbox></p>
+          <p><mat-checkbox [checked]="isCard" (click)="updatePay('card', !isCard)">Card</mat-checkbox></p>
+        </section>
+      </mat-card-content>
+    </div>
+  </mat-card>
+
+  <!--  <mat-card class="service-content">-->
+  <!--    <div *ngIf="!tktSet">-->
+  <!--      <mat-card-title>-->
+  <!--        Ticket Setup-->
+  <!--      </mat-card-title>-->
+  <!--      <mat-card-content>-->
+  <!--        <p>Add tickets for event. Ignore setup if event is free.</p>-->
+  <!--      </mat-card-content>-->
+  <!--      <mat-card-actions align="end">-->
+  <!--        <button mat-flat-button color="primary" (click)="addTicket()">-->
+  <!--          Create Ticket-->
+  <!--        </button>-->
+  <!--      </mat-card-actions>-->
+  <!--    </div>-->
+  <!--    <div *ngIf="tktSet">-->
+  <!--      <mat-card-title>-->
+  <!--        Tickets-->
+  <!--      </mat-card-title>-->
+  <!--      <mat-card-content>-->
+  <!--        <mat-list role="list"  *ngFor="let ticket of this.eventObj['tickets']">-->
+  <!--          <div class="tkt-img">-->
+  <!--            <img [src]="ticket.templateUrl" alt="Ticket Image">-->
+  <!--          </div>-->
+  <!--          <mat-list-item role="listitem">-->
+  <!--            <span matListItemTitle>{{ticket.name}}</span>-->
+  <!--            <span matListItemLine>{{ticket.price.toLocaleString()}}</span>-->
+  <!--            <span matListItemMeta>-->
+  <!--              <button mat-button color="warn" (click)="removeTicket(ticket)">Remove</button>-->
+  <!--            </span>-->
+  <!--          </mat-list-item>-->
+  <!--        </mat-list>-->
+  <!--      </mat-card-content>-->
+  <!--      <mat-card-actions align="end">-->
+  <!--        <button mat-flat-button color="primary" (click)="addTicket()">-->
+  <!--          Add Ticket-->
+  <!--        </button>-->
+  <!--      </mat-card-actions>-->
+  <!--    </div>-->
+  <!--  </mat-card>-->
+
+  <mat-card class="service-content" >
+    <div>
+      <mat-card-title>
+        Publish Event
+      </mat-card-title>
+      <mat-card-content>
+        <p>Click Publish to make visible to public or Not Public to make invisible</p>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <mat-button-toggle-group *ngIf="eventObj" appearance="legacy" name="fontStyle" aria-label="Font Style" (change)="publish($event.value)">
+          <mat-button-toggle value="1" [checked]="eventObj.visibility > 0">Publish</mat-button-toggle>
+          <mat-button-toggle value="0" [checked]="eventObj.visibility == 0">Not Public</mat-button-toggle>
+        </mat-button-toggle-group>
+      </mat-card-actions>
+    </div>
+  </mat-card>
+
+  <!--  <div class="publish-div">-->
+  <!--    <div class="publish-btn">-->
+  <!--      <mat-button-toggle-group *ngIf="eventObj" appearance="legacy" name="fontStyle" aria-label="Font Style" (change)="publish($event.value)">-->
+  <!--        <mat-button-toggle value="1" [checked]="eventObj.visibility > 0">Publish</mat-button-toggle>-->
+  <!--        <mat-button-toggle value="0" [checked]="eventObj.visibility == 0">Not Public</mat-button-toggle>-->
+  <!--      </mat-button-toggle-group>-->
+  <!--    </div>-->
+  <!--  </div>-->
+
+  <mat-card class="service-content danger" *ngIf="this.eventObj && !this.eventObj['canceled']">
+    <mat-card-title>
+      Danger Zone!
+    </mat-card-title>
+    <mat-card-content>
+      <!--      <mat-list-item>-->
+      <!--        <span matListItemLine><p>Delete This event.</p></span>-->
+      <!--        <span>-->
+      <!--          <button mat-flat-button color="warn" (click)="deleteEvent()">-->
+      <!--            Delete1-->
+      <!--          </button>-->
+      <!--        </span>-->
+      <!--      </mat-list-item>-->
+      <div class="example-button-row">
+        Delete This event.
+        <button mat-flat-button color="warn" (click)="deleteEvent()">
+          Delete
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="service-content" *ngIf="this.eventObj && this.eventObj['canceled']">
+    <mat-card-title>
+      Canceled!
+    </mat-card-title>
+    <mat-card-content>
+      <div class="example-button-row">
+        This event was canceled.
+        <button mat-flat-button color="primary" (click)="restoreEvent()">
+          Restore
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<app-event-edit *ngIf="isEdit" [eventInfo]="eventData" [eventObj]="eventObj" (create)="updateData($event)"></app-event-edit>
+<app-img-cropper *ngIf="imgCrop" [eventId]="eventData.id" [did]="eventObj.did" (upload)="updateImg($event)"></app-img-cropper>
+

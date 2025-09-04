@@ -1,0 +1,193 @@
+<div class="report-container">
+  <!-- Header -->
+  <mat-card class="header-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>receipt</mat-icon>
+        Ticket Buyers Report
+      </mat-card-title>
+      <mat-card-subtitle>
+        View and manage ticket purchase transactions
+      </mat-card-subtitle>
+    </mat-card-header>
+  </mat-card>
+
+  <!-- Filters Section -->
+  <mat-card class="filters-card">
+    <mat-card-content>
+      <form [formGroup]="filterForm" class="filters-form">
+        <div class="filter-row">
+          <!-- Date Range -->
+          <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="startPicker" formControlName="startDate">
+            <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="endPicker" formControlName="endDate"
+                   [min]="filterForm.get('startDate')?.value">
+            <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+            <mat-hint *ngIf="filterForm.get('startDate')?.value">
+              End date must be after {{ filterForm.get('startDate')?.value | date:'shortDate' }}
+            </mat-hint>
+          </mat-form-field>
+
+          <!-- Payment Method Filter -->
+          <mat-form-field appearance="outline">
+            <mat-label>Payment Method</mat-label>
+            <mat-select formControlName="paymentMethod">
+              <mat-option value="">All Methods</mat-option>
+              <mat-option *ngFor="let method of paymentMethods" [value]="method">
+                {{ method }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Platform Filter -->
+          <mat-form-field appearance="outline">
+            <mat-label>Platform</mat-label>
+            <mat-select formControlName="platform">
+              <mat-option value="">All Platforms</mat-option>
+              <mat-option *ngFor="let platform of platforms" [value]="platform">
+                {{ platform | titlecase }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Name Filter -->
+          <mat-form-field appearance="outline">
+            <mat-label>Search by Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter customer name">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+
+          <!-- Clear Filters Button -->
+          <button mat-raised-button color="accent" (click)="clearFilters()" class="clear-btn">
+            <mat-icon>clear</mat-icon>
+            Clear Filters
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Action Buttons -->
+  <mat-card class="actions-card">
+    <mat-card-content>
+      <div class="action-buttons">
+        <span class="toolbar-space"></span>
+        <button mat-raised-button color="primary" (click)="downloadPDF()">
+          <mat-icon>picture_as_pdf</mat-icon>
+          Download PDF
+        </button>
+
+        <!--        <button mat-raised-button color="primary" (click)="emailReport()">-->
+        <!--          <mat-icon>email</mat-icon>-->
+        <!--          Email Report-->
+        <!--        </button>-->
+
+        <button mat-stroked-button (click)="exportToCSV()">
+          <mat-icon>file_download</mat-icon>
+          Export CSV
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Data Table -->
+  <mat-card class="table-card">
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort class="report-table">
+
+          <!-- Transaction ID Column -->
+          <ng-container matColumnDef="transactionId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Transaction ID</th>
+            <td mat-cell *matCellDef="let element">
+              <span class="transaction-id">{{ element.transactionId }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Currency Column -->
+          <ng-container matColumnDef="currency">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Currency</th>
+            <td mat-cell *matCellDef="let element">
+              <!--              <mat-chip-set>-->
+              <!--                <mat-chip>{{ element.currency }}</mat-chip>-->
+              <!--              </mat-chip-set>-->
+              <div class="customer-info">
+                <mat-icon>ticket</mat-icon>
+                <span>{{ element.currency }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Ticket</th>
+            <td mat-cell *matCellDef="let element">
+              <div class="customer-info">
+                <mat-icon>ticket</mat-icon>
+                <span>{{ element.name }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Payment Method Column -->
+          <ng-container matColumnDef="paymentMethod">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Payment Method</th>
+            <td mat-cell *matCellDef="let element">
+              <mat-chip-set>
+                <mat-chip [ngClass]="'payment-' ">
+                  {{ element.paymentMethod }}
+                </mat-chip>
+              </mat-chip-set>
+            </td>
+          </ng-container>
+
+          <!-- Platform Column -->
+          <ng-container matColumnDef="platform">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Platform</th>
+            <td mat-cell *matCellDef="let element">
+              <div class="platform-info">
+                <mat-icon [ngSwitch]="element.platform">
+                  <ng-container *ngSwitchCase="'web'">language</ng-container>
+                  <ng-container *ngSwitchCase="'app'">smartphone</ng-container>
+                  <ng-container *ngSwitchCase="'POS'">point_of_sale</ng-container>
+                </mat-icon>
+                <span>{{ element.platform | titlecase }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- DateTime Column -->
+          <ng-container matColumnDef="datetime">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date & Time</th>
+            <td mat-cell *matCellDef="let element">
+              <div class="datetime-info">
+                <mat-icon>schedule</mat-icon>
+                <span>{{ formatDateTime(element.timestamp) }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <!-- Paginator -->
+      <mat-paginator
+        [pageSizeOptions]="[5, 10, 20, 50]"
+        [pageSize]="10"
+        showFirstLastButtons
+        aria-label="Select page of ticket buyers">
+      </mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>
+

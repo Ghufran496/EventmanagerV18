@@ -1,0 +1,44 @@
+<div class="content">
+  <mat-toolbar class="top">
+    <span>Plotavenue</span>
+    <span class="toolbar-space"></span>
+    <button mat-raised-button (click)="showForm = !showForm">Signin</button>
+  </mat-toolbar>
+  <div *ngIf="showForm" class="signin">
+    <mat-card>
+      <mat-card-content>
+        <mat-vertical-stepper linear #stepper>
+          <mat-step [stepControl]="firstFormGroup">
+            <form [formGroup]="firstFormGroup">
+              <ng-template matStepLabel>Fill out your email</ng-template>
+              <mat-form-field>
+                <mat-label>Email</mat-label>
+                <input type="email" matInput placeholder="name@email.com" formControlName="email" required>
+              </mat-form-field>
+            </form>
+          </mat-step>
+          <mat-step [stepControl]="secondFormGroup">
+            <form [formGroup]="secondFormGroup">
+              <ng-template matStepLabel>Fill out your password</ng-template>
+              <mat-form-field>
+                <mat-label>Password</mat-label>
+                <input minlength="6" type="password" matInput formControlName="password"
+                       required>
+              </mat-form-field>
+              <div>
+                <button mat-raised-button color="primary" type="submit" [disabled]="!firstFormGroup.valid || !secondFormGroup.valid" (click)="submit()">Submit</button>
+              </div>
+            </form>
+          </mat-step>
+        </mat-vertical-stepper>
+        <span *ngIf="errorMessage" style="color: red">Email or password incorrect</span>
+        <mat-progress-bar *ngIf="progressBar && !errorMessage" mode="indeterminate"></mat-progress-bar>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="card-content">
+    <div class="card-title">Welcome to Plotavenue's Events manager</div>
+    <!--    <div class="card-subtitle">Starting point for Ionic 4 Application with Authentication</div>-->
+  </div>
+</div>
+

@@ -1,0 +1,77 @@
+.body-content {
+  margin: 40px 10px 40px 10px;
+  padding: 15px;
+  //display: flex;
+}
+.service-content {
+  margin: 40px 10px 40px 10px;
+  padding: 20px;
+  //display: flex;
+}
+.info-card {
+  padding: 5px 20px 5px 20px;
+  height: 100%;
+  width: 100%;
+}
+mat-card {
+  height: 230px;
+  width: 100%;
+  text-align: start;
+}
+.chart-container {
+  //padding: 5px 20px 5px 20px;
+  height: 100%;
+  width: 100%;
+}
+//#availSold, #soldVerified {
+//  padding: 5px 20px 5px 20px;
+//  //height: 100%;
+//  //width: 100%;
+//}
+canvas#availSold {
+  //margin-top: 50px;
+  height: 100%;
+}
+
+.report-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tables-wrapper {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.table-card {
+  flex: 1;
+  min-width: 400px;
+}
+
+.mat-mdc-table {
+  width: 100%;
+}
+
+.total-row {
+  text-align: right;
+  padding: 16px;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+mat-card-header {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .tables-wrapper {
+    flex-direction: column;
+  }
+
+  .table-card {
+    min-width: auto;
+  }
+}

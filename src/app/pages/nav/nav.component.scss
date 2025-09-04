@@ -1,0 +1,61 @@
+.sidenav-container {
+  height: 100%;
+}
+
+.sidenav {
+  width: 200px;
+  h3 {
+    font-size: 14px;
+    margin-left: 14px;
+    line-height: 16px;
+    padding-top: 16px;
+  }
+}
+
+.nav-list {
+  ::ng-deep .mdc-list-item__primary-text {
+    margin-left: 0;
+    font-size: 16px;
+  }
+}
+
+.sidenav .mat-toolbar {
+  background: inherit;
+}
+
+.mat-toolbar.mat-primary {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.toolbar-space {
+  flex: 1 1 auto;
+}
+.profile {
+  background-size: cover;
+}
+.prof-img {
+  background: #eeeeee;
+}
+//mat-icon {
+//  color: grey;
+//}
+h3 {
+  color: #443266 !important;
+  font-weight: bold !important;
+}
+.drop-icon{
+  font-size: 16px;
+  font-weight: 500;
+  vertical-align: center;
+  ::ng-deep .mat-icon {
+    vertical-align: middle;
+  }
+
+}
+.back{
+  color: white;
+  ::ng-deep .mat-icon {
+    vertical-align: middle;
+  }
+}

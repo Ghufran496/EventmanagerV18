@@ -1,0 +1,150 @@
+<p>metrics works!</p>
+<!--<mat-card class="body-content">-->
+<!--  <mat-card-title>-->
+<!--    Ticket Sales-->
+<!--  </mat-card-title>-->
+<!--  <mat-grid-list [gutterSize]="'0px'" [cols]="cols" rowHeight="250px">-->
+<!--    <mat-grid-tile-->
+<!--      [colspan]="1"-->
+<!--      [rowspan]="2">-->
+
+<!--      <div class="chart-container">-->
+<!--        <mat-card-title>-->
+<!--          Sold-->
+<!--        </mat-card-title>-->
+<!--        <canvas  id="availSold" >{{ availSoldChart }}</canvas>-->
+<!--      </div>-->
+<!--    </mat-grid-tile>-->
+
+<!--    <mat-grid-tile-->
+<!--      [colspan]="1"-->
+<!--      [rowspan]="2">-->
+
+<!--      <div class="chart-container">-->
+<!--        <mat-card-title>-->
+<!--          Verified-->
+<!--        </mat-card-title>-->
+<!--        <canvas  id="soldVerified" >{{ soldVerChart }}</canvas>-->
+<!--      </div>-->
+<!--    </mat-grid-tile>-->
+<!--  </mat-grid-list>-->
+<!--</mat-card>-->
+<!--<mat-card class="service-content" >-->
+<!--  <mat-card-title>-->
+<!--    Ticket Sales-->
+<!--  </mat-card-title>-->
+<!--  <div class="chart-container">-->
+<!--    <canvas  id="MyChart" >{{ chart }}</canvas>-->
+<!--  </div>-->
+<!--</mat-card>-->
+
+<div class="body-content">
+  <mat-grid-list [gutterSize]="'40px'" class="hang-grid" [cols]="cols" rowHeight="100px">
+    <mat-grid-tile
+      [colspan]="1"
+      [rowspan]="2">
+
+      <mat-card>
+        <div class="chart-container">
+          <mat-card-title>
+            Sold
+          </mat-card-title>
+          <canvas  id="availSold" >{{ availSoldChart }}</canvas>
+        </div>
+      </mat-card>
+    </mat-grid-tile>
+
+    <mat-grid-tile
+      [colspan]="1"
+      [rowspan]="2">
+
+      <mat-card>
+        <div class="chart-container">
+          <mat-card-title>
+            Verified
+          </mat-card-title>
+          <canvas  id="soldVerified" >{{ soldVerChart }}</canvas>
+        </div>
+      </mat-card>
+    </mat-grid-tile>
+
+    <mat-grid-tile
+      [colspan]="1"
+      [rowspan]="2">
+
+      <mat-card>
+        <div class="chart-container">
+          <mat-card-title>
+            % Verified
+          </mat-card-title>
+          <canvas  id="perVerified" >{{ soldVerChart }}</canvas>
+        </div>
+      </mat-card>
+    </mat-grid-tile>
+  </mat-grid-list>
+</div>
+
+<div class="report-container">
+  <div class="tables-wrapper">
+    <!-- Sales Table -->
+    <mat-card class="table-card">
+      <mat-card-header>
+        <mat-card-title>POS Report</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <table mat-table [dataSource]="salesData" class="mat-elevation-z2">
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let element">{{element.email}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="sold">
+            <th mat-header-cell *matHeaderCellDef>Sold</th>
+            <td mat-cell *matCellDef="let element">{{element.sold}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef>Amount</th>
+            <td mat-cell *matCellDef="let element">{{element.amount | currency}}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="salesColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: salesColumns;"></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Inventory Table -->
+    <mat-card class="table-card">
+      <mat-card-header>
+        <mat-card-title>Revenue Report</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <table mat-table [dataSource]="inventoryData" class="mat-elevation-z2">
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef>Type</th>
+            <td mat-cell *matCellDef="let element">{{element.name}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="qty">
+            <th mat-header-cell *matHeaderCellDef>Qty</th>
+            <td mat-cell *matCellDef="let element">{{element.sold}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef>Amount</th>
+            <td mat-cell *matCellDef="let element">{{element.amount}}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="inventoryColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: inventoryColumns;"></tr>
+        </table>
+
+        <!-- Total Amount -->
+        <div class="total-row">
+          <strong>Total: {{totalAmount }}</strong>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+<mat-toolbar>
+  <h1>Staff Management</h1>
+</mat-toolbar>
+<mat-progress-bar style="margin-bottom: 0" *ngIf="progressBar" mode="indeterminate"></mat-progress-bar>
+<mat-card *ngIf="!addStaff" class="card-content">
+  <mat-list class="list-class" *ngIf="managers.length > 0">
+    <div *ngFor="let manager of managers">
+      <mat-card>
+        <h3> {{manager.data().email}} </h3>
+        <mat-card-actions align="start">
+          <mat-slide-toggle class="toggle-btn" [checked]="manager.data().sell" (change)="update($event, 'sell', manager.id)">Sell Tickets</mat-slide-toggle>
+          <mat-slide-toggle class="toggle-btn" [checked]="manager.data().scan" (change)="update($event,'scan', manager.id)">Scan Tickets</mat-slide-toggle>
+        </mat-card-actions>
+        <mat-card-actions align="end">
+          <button mat-button color="warn" (click)="removeAdmin(manager.id)">Remove</button>
+        </mat-card-actions>
+      </mat-card>
+      <mat-divider [inset]="true"></mat-divider>
+    </div>
+  </mat-list>
+  <mat-card-content *ngIf="managers.length === 0">
+    Click button of the right and add managers
+  </mat-card-content>
+  <button mat-fab class="fab" color="primary" (click)="addAdmin()">
+    <mat-icon>person_add</mat-icon>
+  </button>
+</mat-card>
+
+<!--add manage-->
+<mat-card class="man-form" *ngIf="addStaff">
+  <h3>
+    Add Manager
+  </h3>
+  <mat-vertical-stepper [linear]="true" #stepper>
+    <mat-step [stepControl]="firstFormGroup">
+      <form [formGroup]="firstFormGroup">
+        <ng-template matStepLabel>Fill out user email</ng-template>
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input matInput type="email" placeholder="Email" formControlName="email" required>
+        </mat-form-field>
+        <div>
+          <button mat-flat-button color="accent" [disabled]="!firstFormGroup.valid" (click)="checkEmail(stepper)" >Verify</button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step [stepControl]="secondFormGroup">
+      <form [formGroup]="secondFormGroup">
+        <ng-template matStepLabel>Assign role</ng-template>
+        <div>
+          <h4 *ngIf="user">username: <b>{{firstFormGroup.value.email}}</b> </h4>
+        </div>
+        <mat-slide-toggle class="toggle-btn" formControlName="sellTx">Sell Tickets</mat-slide-toggle>
+        <mat-slide-toggle class="toggle-btn" formControlName="scanTx">Scan Tickets</mat-slide-toggle>
+        <div class="add-btn">
+          <button mat-flat-button color="primary" (click)="send(stepper)">Add</button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-vertical-stepper>
+  <mat-card-actions align="start">
+    <button mat-stroked-button (click)="addStaff = false">Back</button>
+  </mat-card-actions>
+</mat-card>
+

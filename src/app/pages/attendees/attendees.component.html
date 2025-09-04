@@ -1,0 +1,98 @@
+<mat-toolbar>
+  <h1>Event Attendees</h1>
+  <span class="searchbar-space"></span>
+  <button style="margin-left: fill" mat-button (click)="showSearchbar = !showSearchbar">Search <mat-icon>search</mat-icon></button>
+</mat-toolbar>
+<!--<div *ngIf="showSearchbar"  class="search">-->
+<!--  <mat-form-field class="search-bar">-->
+<!--    <input matInput type="text"-->
+<!--           [(ngModel)]="queryText"-->
+<!--           (ngModelChange)="searchEvent()"-->
+<!--           placeholder="Search by TransactionId">-->
+<!--    <button *ngIf="queryText" matSuffix mat-icon-button aria-label="Clear" (click)="queryText=''; searchEvent()">-->
+<!--      <mat-icon>close</mat-icon>-->
+<!--    </button>-->
+<!--  </mat-form-field>-->
+<!--</div>-->
+<mat-tab-group>
+  <mat-tab label="All">
+    <div class="mat-elevation-z8 tab-div">
+      <mat-progress-bar style="margin-bottom: 0" *ngIf="progressBar" mode="indeterminate"></mat-progress-bar>
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        <!-- TransactionId Column -->
+        <ng-container matColumnDef="transactionId">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 30%"> TransanctionId </th>
+          <td class="name-cell" mat-cell *matCellDef="let element"> {{element.transactionId}} </td>
+        </ng-container>
+
+        <!-- Amount Column -->
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Amount </th>
+          <td mat-cell *matCellDef="let element"> {{element.amount}} </td>
+        </ng-container>
+
+        <!-- Type of Ticket Column -->
+        <ng-container matColumnDef="ticket">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Ticket </th>
+          <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+        </ng-container>
+
+        <!-- Channel Column -->
+        <ng-container matColumnDef="channel">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Channel </th>
+          <td mat-cell *matCellDef="let element"> {{element.paymentMethod}} </td>
+        </ng-container>
+
+        <!-- Time Column -->
+        <ng-container matColumnDef="time">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Time </th>
+          <td mat-cell *matCellDef="let element">
+            {{element.timestamp | date: 'dd-MM-yy'}},
+            {{element.timestamp | date: 'HH:mm'}}
+            <!--            {{element.timestamp }}-->
+          </td>
+        </ng-container>
+
+        <!-- Action Column -->
+        <!--      <ng-container matColumnDef="actions">-->
+        <!--        <th mat-header-cell *matHeaderCellDef>Action</th>-->
+        <!--        <td mat-cell *matCellDef="let element">-->
+        <!--          <button mat-icon-button  *ngIf="!element.canceled" (click)="compEdit(element)">-->
+        <!--            <mat-icon color="primary">edit</mat-icon>-->
+        <!--          </button>-->
+        <!--          <button mat-icon-button *ngIf="!element.canceled" (click)="compCancel(element)">-->
+        <!--            <mat-icon color="accent">cancel_presentation</mat-icon>-->
+        <!--          </button>-->
+        <!--          <button mat-icon-button *ngIf="!element.canceled">-->
+        <!--            <mat-icon color="warn">delete</mat-icon>-->
+        <!--          </button>-->
+        <!--          <button mat-button disabled  *ngIf="element.canceled">-->
+        <!--            Canceled-->
+        <!--          </button>-->
+        <!--          <button mat-button color="primary" *ngIf="element.canceled" (click)="compRestore(element)">-->
+        <!--            Restore-->
+        <!--          </button>-->
+        <!--        </td>-->
+        <!--      </ng-container>-->
+
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      </table>
+      <mat-paginator
+        [length]="totalItems"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)"
+        [pageSizeOptions]="[3, 6, 9]" showFirstLastButtons></mat-paginator>
+    </div>
+    <!--  <div class="fab-div">-->
+    <!--    <button mat-fab color="primary" (click)="onTicketAdd()">-->
+    <!--      <mat-icon>add</mat-icon>-->
+    <!--    </button>-->
+    <!--  </div>-->
+  </mat-tab>
+  <mat-tab label="Find"> Coming Soon </mat-tab>
+</mat-tab-group>

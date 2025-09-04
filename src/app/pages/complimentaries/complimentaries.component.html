@@ -1,0 +1,101 @@
+<mat-toolbar>
+  <h1>Complimentary Management</h1>
+  <span class="toolbar-space"></span>
+  <button mat-flat-button *ngIf="!giveTx" color="primary" (click)="giveComp()">
+    Send Ticket
+  </button>
+</mat-toolbar>
+<mat-progress-bar style="margin-bottom: 0" *ngIf="progressBar" mode="indeterminate"></mat-progress-bar>
+
+<div class="mat-elevation-z8 tab-div"  *ngIf="!giveTx">
+  <!--  <mat-progress-bar style="margin-bottom: 0" *ngIf="progressBar" mode="indeterminate"></mat-progress-bar>-->
+  <table mat-table [dataSource]="dataSource" matSort>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+      <td class="name-cell" mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Phone </th>
+      <td mat-cell *matCellDef="let element"> {{element.phone}} </td>
+    </ng-container>
+
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="qty">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Qty </th>
+      <td mat-cell *matCellDef="let element"> {{element.qty}} </td>
+    </ng-container>
+
+    <!-- Action Column -->
+    <!--    <ng-container matColumnDef="actions">-->
+    <!--      <th mat-header-cell *matHeaderCellDef>Action</th>-->
+    <!--      <td mat-cell *matCellDef="let element">-->
+    <!--        <button mat-icon-button (click)="drinkDetail(element)">-->
+    <!--          <mat-icon color="primary">add</mat-icon>-->
+    <!--        </button>-->
+    <!--      </td>-->
+    <!--    </ng-container>-->
+
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+  <mat-paginator [pageSizeOptions]="[50, 100, 150]" showFirstLastButtons></mat-paginator>
+</div>
+
+<!--add manage-->
+<mat-card class="man-form" *ngIf="giveTx">
+  <h3>
+    Send Complimentary
+  </h3>
+  <mat-vertical-stepper [linear]="true" #stepper>
+    <mat-step [stepControl]="firstFormGroup">
+      <form [formGroup]="firstFormGroup">
+        <ng-template matStepLabel>Enter user phone number</ng-template>
+        <mat-form-field>
+          <mat-label>Enter Phone number</mat-label>
+          <input matInput placeholder="+256750000000" formControlName="phone" required>
+          <mat-error *ngIf="firstFormGroup.controls.phone.hasError('pattern')">Invalid Number</mat-error>
+        </mat-form-field>
+        <div>
+          <button mat-flat-button color="accent" [disabled]="!firstFormGroup.valid" (click)="checkPhone(stepper)" >Verify</button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step [stepControl]="secondFormGroup">
+      <form [formGroup]="secondFormGroup" (ngSubmit)="send(stepper)">
+        <ng-template matStepLabel>Ticket</ng-template>
+        <div>
+          <h4 *ngIf="user">Sending to: <b>{{firstFormGroup.value.phone}}</b> </h4>
+        </div>
+        <div class="radio">
+          <mat-radio-group aria-label="Select an option" formControlName="ticket">
+            <mat-radio-button labelPosition="before" *ngFor="let ticket of tx" [value]="ticket">{{ticket.data()['name']}}</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <mat-form-field>
+          <mat-label>Ticket Number</mat-label>
+          <input matInput type="number" max="10" min="1" placeholder="Number of tickets" formControlName="qty" required>
+          <mat-error *ngIf="secondFormGroup.controls.qty.hasError('required') && secondFormGroup.controls.qty.touched">
+            Sorry, field quantity is required!
+          </mat-error>
+          <mat-error *ngIf="secondFormGroup.controls.qty.hasError('max') && secondFormGroup.controls.qty.touched">
+            Sorry, maximum value exceeded!
+          </mat-error>
+        </mat-form-field>
+
+        <div class="add-btn">
+          <button mat-flat-button color="primary" [disabled]="!secondFormGroup.valid">Send</button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-vertical-stepper>
+  <mat-card-actions align="start">
+    <button mat-stroked-button (click)="giveTx = false">Back</button>
+  </mat-card-actions>
+</mat-card>

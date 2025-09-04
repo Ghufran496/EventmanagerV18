@@ -1,0 +1,82 @@
+<div>
+  <mat-card class="body-content">
+    <mat-progress-bar *ngIf="progressBar" mode="indeterminate"></mat-progress-bar>
+    <mat-card-title>
+      New Ticket
+    </mat-card-title>
+    <form [formGroup]="formData" (ngSubmit)="submit()">
+      <div class="plotCard">
+        <mat-form-field class="form-field">
+          <mat-label>Image Template</mat-label>
+          <mat-select formControlName="templateUrl">
+            <mat-option *ngFor="let comp of compList" [value]=comp.url>{{comp.name}}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="formData.controls.templateUrl.hasError('required') && formData.controls.templateUrl.dirty">
+            Sorry, field category is required!
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label class="labels" >Name of Ticket</mat-label>
+          <input matInput formControlName="name">
+          <mat-error *ngIf="formData.controls.name.hasError('required') && formData.controls.name.dirty">
+            Sorry, field name is required!
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label class="labels" >Description (Optional)</mat-label>
+          <input matInput formControlName="description" placeholder="Max 150 characters" maxlength="150">
+          <mat-error *ngIf="formData.controls.description.hasError('maxLength') && formData.controls.name.dirty">
+            Exceeded character length!
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label class="labels" >Price</mat-label>
+          <input matInput formControlName="price" type="number">
+          <mat-error *ngIf="formData.controls.price.hasError('required') && !formData.controls.price.dirty">
+            Sorry, field price is required!
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label class="labels" >Quantity</mat-label>
+          <input matInput formControlName="qty" type="number">
+          <mat-error *ngIf="formData.controls.qty.hasError('required') && formData.controls.qty.dirty">
+            Sorry, field quantity is required!
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label class="labels" >Admits</mat-label>
+          <input matInput formControlName="admits" type="number" min="1"  max="10" placeholder="Number of people">
+          <mat-error *ngIf="formData.controls.admits.hasError('required') && formData.controls.admits.dirty">
+            Sorry, field quantity is required!
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="form-field">
+          <mat-label>Distribution Channel</mat-label>
+          <mat-select formControlName="platform"  required>
+            <mat-option *ngFor="let channel of salesChannel" [value]="channel">
+              {{channel.viewValue}}
+            </mat-option>
+          </mat-select>
+          <mat-hint>Select Ticket Distribution Channel</mat-hint>
+          <mat-error *ngIf="formData.controls.platform.hasError('required')">You must make a selection</mat-error>
+        </mat-form-field>
+
+      </div>
+
+      <mat-card-actions align="end">
+        <button mat-flat-button (click)="dismissModal()">
+          Cancel
+        </button>
+        <button mat-flat-button color="accent" class="submit" type="submit" [disabled]="!formData.valid">Create
+        </button>
+      </mat-card-actions>
+      <mat-progress-bar *ngIf="progressBar" mode="indeterminate"></mat-progress-bar>
+    </form>
+  </mat-card>
+</div>

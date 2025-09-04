@@ -1,0 +1,288 @@
+.report-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .header-card {
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 500;
+
+      mat-icon {
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    mat-card-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 8px;
+    }
+  }
+
+  .filters-card {
+    margin-bottom: 24px;
+
+    .filters-form {
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+
+        mat-form-field {
+          min-width: 200px;
+          flex: 1;
+        }
+
+        .clear-btn {
+          height: 56px;
+          min-width: 140px;
+
+          mat-icon {
+            margin-right: 8px;
+          }
+        }
+      }
+    }
+  }
+
+  .actions-card {
+    //margin-bottom: 24px;
+    margin-bottom: 0px;
+
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+
+      button {
+        min-width: 150px;
+
+        mat-icon {
+          margin-right: 8px;
+        }
+      }
+    }
+  }
+
+  .toolbar-space {
+    flex: 1 1 auto;
+  }
+
+  .table-card {
+    .table-container {
+      overflow-x: auto;
+      margin-bottom: 16px;
+
+      .report-table {
+        width: 100%;
+        min-width: 800px;
+
+        .mat-mdc-header-cell {
+          font-weight: 600;
+          color: #424242;
+          background-color: #f5f5f5;
+        }
+
+        .mat-mdc-cell {
+          padding: 16px 8px;
+          border-bottom: 1px solid #e0e0e0;
+        }
+
+        .mat-mdc-row:hover {
+          background-color: #f9f9f9;
+        }
+
+        // Transaction ID styling
+        .transaction-id {
+          font-family: 'Courier New', monospace;
+          font-weight: 600;
+          color: #1976d2;
+          background-color: #e3f2fd;
+          padding: 4px 8px;
+          border-radius: 4px;
+          font-size: 12px;
+        }
+
+        // Customer info styling
+        .customer-info {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          mat-icon {
+            color: #666;
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+          }
+        }
+
+        // Platform info styling
+        .platform-info {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          mat-icon {
+            color: #666;
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+          }
+        }
+
+        // DateTime info styling
+        .datetime-info {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 14px;
+
+          mat-icon {
+            color: #666;
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+
+        // Payment method chip colors
+        mat-chip-set {
+          mat-chip {
+            &.payment-credit-card {
+              background-color: #e8f5e8;
+              color: #2e7d32;
+            }
+
+            &.payment-paypal {
+              background-color: #fff3e0;
+              color: #f57c00;
+            }
+
+            &.payment-bank-transfer {
+              background-color: #e3f2fd;
+              color: #1976d2;
+            }
+
+            &.payment-mobile-money {
+              background-color: #f3e5f5;
+              color: #7b1fa2;
+            }
+
+            &.payment-cash {
+              background-color: #fff8e1;
+              color: #f9a825;
+            }
+          }
+        }
+      }
+    }
+
+    mat-paginator {
+      border-top: 1px solid #e0e0e0;
+      background-color: #fafafa;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .report-container {
+    padding: 16px;
+
+    .filters-card .filters-form .filter-row {
+      flex-direction: column;
+      align-items: stretch;
+
+      mat-form-field {
+        min-width: auto;
+        width: 100%;
+      }
+
+      .clear-btn {
+        width: 100%;
+      }
+    }
+
+    .actions-card .action-buttons {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+
+    .table-card .table-container {
+      .report-table {
+        font-size: 14px;
+
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
+          padding: 12px 4px;
+        }
+      }
+    }
+  }
+}
+
+// Loading state
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+// Empty state
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #666;
+
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    color: #ccc;
+  }
+
+  h3 {
+    margin-bottom: 8px;
+    color: #424242;
+  }
+}
+
+// Animation for rows
+.mat-mdc-row {
+  transition: background-color 0.2s ease;
+}
+
+// Custom scrollbar for table container
+.table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
